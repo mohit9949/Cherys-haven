@@ -1,5 +1,5 @@
 /* Offline support for Chery's Haven. Newest version when online, saved copy when offline. */
-const CACHE='cherys-haven-v12.3';
+const CACHE='cherys-haven-v12.5';
 const FILES=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await Promise.all(FILES.map(f=>c.add(new Request(f,{cache:'reload'})).catch(()=>{})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const old=(await caches.keys()).filter(n=>n.startsWith('cherys-haven-')&&n!==CACHE);await Promise.all(old.map(n=>caches.delete(n)));await self.clients.claim();
